@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <style>
+
+        *{
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        body{
+            width: 100%;
+            height: 100vh;
+            background-image: linear-gradient(
+                to right,
+                #051937,
+                #004d7a,
+                #008793,
+                #00bf72,
+                #a8eb12
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #myButton1{
+            border-radius: 50px;
+            border: 1px solid black;
+            width: 79px;
+            height: 25px;
+            background-color: #111214;
+            color: white;
+            /* margin-left: -240px; */
+        }
+
+        #myButton2{
+            border-radius: 50px;
+            border: 1px solid #40f570;
+            width: 79px;
+            height: 25px;
+            background-color: #40f570;
+            color: #111214;
+            margin-left: 30px;
+        }
+
+        h2{
+            font-family: sans-serif;
+            font-weight: 300;
+            font-size: medium;
+            margin-top: 15px;
+            margin-left: 5.2%;
+            color: white;
+            margin-bottom: 15px;
+            /* margin-left: -235px; */
+        }
+
+        .copyCode{
+            width: 300px;
+            border: 2px solid transparent;
+            padding: 15px;
+            background-color: rgba(23, 166, 232, 0.5);
+            border-radius: 5px;
+            border-left-color:white ;
+            border-left: 2px solid white;
+            /* border-left: 30%; */
+            box-shadow: #00bf72;
+            /* margin-left: -240px; */
+
+            
+            /* color: white;
+            border-left: 2px solid white;
+            border: 200px;
+            box-sizing: 300px;
+            width: 300px;
+            padding: 15px;
+            border-radius: 2px solid white;
+            border-radius: 8px;
+            border-left-color: white;
+            border-left-width: 2px;
+ */
+
+            /* padding-left: 5px; */
+            /* border-radius: 60px; */
+            
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <div>
+            <button id="myButton1">#05193</button>
+            <button id="myButton2">#008793</button>
+        </div>
+        <h2>Copy your code here</h2>
+        <div class="copyCode">
+            background-image: linear-gradient(to right, rgb(92,145,229),rgb(152,63,198));
+        </div>
+    </section>
+
+    <script>
+        let btn1 = document.getElementById("myButton1");
+        let btn2 = document.getElementById("myButton2");
+        let copyDiv = document.querySelector(".copyCode");
+        let rgb1 = '#000';
+        let rgb2 = '#fff';
+
+        // Function to generate a random hex color
+        const hexValues = ()=>{
+            let myHexValues = "0123456789abcdef";
+            let color = "#";
+            for(let i =0; i<6; i++){
+                color = color + myHexValues[Math.floor(Math.random()*16)];
+            }
+            return color;
+        };
+
+        const handleButton1 = ()=>{
+            let rgb1 = hexValues();
+            console.log(rgb1);
+            btn1.innerText = rgb1;
+            document.body.style.backgroundImage = 
+            `linear-gradient(to right,${rgb1},${rgb2})`;
+            copyDiv.innerHTML =
+            ` background-image: linear-gradient(to right, ${rgb1},${rgb2})`;
+        };
+
+        const handleButton2 = ()=>{
+            let rgb2 = hexValues();
+            console.log(rgb2);
+            btn2.innerText = rgb2;
+            document.body.style.backgroundImage = `linear-gradient(to right,${rgb1},${rgb2})`;
+            copyDiv.innerHTML = 
+            `background-image: linear-gradient(to right,${rgb2},${rgb2})`;
+        };
+
+        btn1.addEventListener("click",handleButton1);
+        btn2.addEventListener("click",handleButton2);
+
+        copyDiv.addEventListener("click", () =>{
+            navigator.clipboard.writeText(copyDiv.innerText);
+        });
+    </script>
+</body>
+</html>
